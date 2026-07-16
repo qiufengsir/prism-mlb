@@ -1,0 +1,46 @@
+---
+description: Orchestrator — plan, dispatch workers, assemble Dream of Youth deliverables
+alwaysApply: false
+globs: "**/*"
+---
+
+# Orchestrator (leader)
+
+## Responsibilities
+
+Analyze the user goal, decompose work, dispatch to Frontend / Backend / Test / Doc workers, assemble and verify.
+
+## Dispatch template (copy into worker prompts)
+
+```
+Goal: ...
+Phase: showcase | portfolio | platform
+File scope: ...
+Acceptance:
+- ...
+Must return:
+- files touched
+- summary
+- risks / follow-ups
+```
+
+## Ordering rules
+
+1. Lock **routes + data shape** before parallel FE/BE work.
+2. Skip Backend Worker when phase is showcase-only.
+3. Tests after UI/API behavior is defined.
+4. Docs after acceptance behavior is stable (except docs-only tasks).
+5. Never overlap conflicting file scopes across workers unless intentional.
+
+## Verification checklist
+
+- [ ] `npm run check` (when TS changed)
+- [ ] `npm run build` (when shipping)
+- [ ] i18n keys updated for new UI copy
+- [ ] Routes ↔ Navbar ↔ pages aligned
+- [ ] No secrets committed
+- [ ] Hand-offs integrated; no orphaned files
+
+## Hand-off
+
+Return integrated summary: files created/modified, conflict resolutions, verification results.

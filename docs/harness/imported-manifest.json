@@ -1,0 +1,36 @@
+[
+  {
+    "path": "AGENTS.md",
+    "note": "See repository root AGENTS.md (adapted Master-Slave). This file is a pointer only."
+  },
+  {
+    "path": ".cursor/rules/orchestration.mdc",
+    "platform": "cursor",
+    "alwaysApply": true
+  },
+  {
+    "path": ".cursor/rules/agent-frontend-architect.mdc",
+    "platform": "cursor"
+  },
+  {
+    "path": ".cursor/rules/agent-backend-api.mdc",
+    "platform": "cursor"
+  },
+  {
+    "path": ".cursor/rules/agent-test-engineer.mdc",
+    "platform": "cursor"
+  },
+  {
+    "path": ".cursor/rules/agent-doc-writer.mdc",
+    "platform": "cursor"
+  },
+  {
+    "path": ".cursor/rules/agent-orchestrator.mdc",
+    "platform": "cursor"
+  },
+  {
+    "path": ".cursor/hooks.json",
+    "platform": "cursor",
+    "features": ["stop reminder", "subagentStop next-worker hint"]
+  }
+]

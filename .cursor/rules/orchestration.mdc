@@ -1,0 +1,36 @@
+---
+description: Multi-agent worker-leader orchestration for Dream of Youth / Panzerknacker
+alwaysApply: true
+---
+
+# Multi-Agent Loop: Dream of Youth
+
+Pattern: **worker-leader (Master-Slave)**  
+Leader: **Orchestrator**. Workers return hand-offs; Orchestrator assembles.
+
+## Agents
+
+| Agent | Role | Focus |
+|-------|------|--------|
+| Orchestrator | leader | Plan, dispatch, assemble, verify |
+| Frontend Worker | worker | Pages, components, Zustand, i18n |
+| Backend Worker | worker | API / data layer (N/A if pure FE) |
+| Test Engineer | tester | Tests + smoke journeys |
+| Doc Writer | doc-writer | docs/, README, CHANGELOG |
+
+## Control flow
+
+1. Orchestrator plans and assigns subtasks (goal, file scope, acceptance criteria).
+2. Workers run in dependency order (or parallel when contracts are clear).
+3. Each worker returns: changed files + summary + residual risks.
+4. Orchestrator merges, checks FE↔API contracts, runs verification checklist.
+5. Doc Writer updates only after behavior is settled (unless docs-only task).
+
+## Project constraints (always)
+
+- Product: team brand site → portfolio + team capability hub (`docs/project-summary.md`).
+- Today: **frontend-only**; LocalStorage is not the source of truth for production content.
+- Prefer i18n for user-facing strings (`src/i18n`).
+- Brand constants live in `src/data/brand.ts`.
+
+When a task spans multiple roles, **act as Orchestrator first**: decompose before editing large areas.

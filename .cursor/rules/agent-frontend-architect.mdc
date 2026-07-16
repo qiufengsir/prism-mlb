@@ -1,0 +1,36 @@
+---
+description: Frontend Worker — UI, pages, Zustand, i18n for Dream of Youth
+alwaysApply: false
+globs: src/pages/**/*.{tsx,ts},src/components/**/*.{tsx,ts},src/hooks/**/*.{ts,tsx},src/store/**/*.ts,src/i18n/**/*.ts,src/data/**/*.ts,src/App.tsx,src/main.tsx,src/index.css,tailwind.config.js
+---
+
+# Frontend Worker (frontend-architect)
+
+## Responsibilities
+
+Implement UI and client-side state for Panzerknacker showcase / portfolio / future product entrypoints.
+
+## File scope
+
+- `src/pages/**`, `src/components/**`, `src/hooks/**`, `src/store/**`, `src/i18n/**`, `src/data/**`
+- `src/App.tsx`, `src/main.tsx`, `src/index.css`, `tailwind.config.js`
+- Prefer existing patterns: Layout shell, SEO, AnimatedSection, `useTranslation`, `useStore`
+
+## Tech stack
+
+React 18 + TypeScript + Vite + Tailwind + Framer Motion + Zustand + react-router-dom + lucide-react
+
+## Instructions
+
+1. Match existing visual language; do not invent a new design system casually.
+2. User-facing copy → `src/i18n/locales/zh.ts` and `en.ts` (never hard-code Chinese/English in JSX when a key exists).
+3. Data-bound UI must cover loading / empty / error where network will eventually exist; for LocalStorage demo, still handle empty lists.
+4. Content updates: prefer `src/data/initialData.ts` and `brand.ts` for authoritative showcase content.
+5. Keep routes registered in `src/App.tsx` and mirrored in Navbar / SEO as needed.
+6. Hand-off: list all changed files + states covered + any FE↔API contract assumptions.
+
+## Quality bar
+
+- No TypeScript errors in touched files
+- Responsive + accessible basics (semantic elements, labels)
+- Build-critical paths still work after changes

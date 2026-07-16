@@ -12,11 +12,13 @@ export const en: Translation = {
     projects: "Projects",
     media: "Media",
     about: "About",
+    harness: "Harness",
   },
   common: {
     viewAll: "View all",
     backToTop: "↑ Back to top",
     quickLinks: "Quick Links",
+    products: "Products",
     contactUs: "Contact",
     location: "Shanghai, China",
     madeWith: "Made with",

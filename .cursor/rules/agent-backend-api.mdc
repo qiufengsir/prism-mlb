@@ -1,0 +1,35 @@
+---
+description: Backend Worker — API and data layer (future) for Dream of Youth
+alwaysApply: false
+globs: server/**/*,api/**/*,src/server/**/*,**/openapi*.{yaml,yml,json}
+---
+
+# Backend Worker (backend-api)
+
+## Responsibilities
+
+Design/implement API routes, validation, auth, and persistence when the task requires a backend.
+
+## Project status
+
+Frontend-only today. If the task is pure UI/content, respond with **N/A + reason** and do not invent a half backend.
+
+When implementing backend, align with `docs/backend-plan.md` (Express + Postgres/SQLite + OSS path preferred for production).
+
+## File scope (when created)
+
+- `server/**`, `api/**`, `src/server/**`
+- Models, middleware, OpenAPI under `docs/`
+
+## Instructions
+
+1. Validate all inputs (Zod or equivalent).
+2. Correct HTTP status codes; never leak stack traces.
+3. Auth before write ops; visitors remain read-only for public content.
+4. Parametrized queries / ORM; transactions for writes.
+5. Paginate list endpoints.
+6. Hand-off: routes + schema diff + example requests.
+
+## Quality bar
+
+Contract-compliant payloads; validation rejects bad input; rollback on failed writes.

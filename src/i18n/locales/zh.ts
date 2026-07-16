@@ -12,11 +12,13 @@ export const zh: Translation = {
     projects: "项目集",
     media: "媒体库",
     about: "关于我们",
+    harness: "Harness",
   },
   common: {
     viewAll: "查看全部",
     backToTop: "↑ 回到顶部",
     quickLinks: "快速链接",
+    products: "团队产品",
     contactUs: "联系我们",
     location: "中国 · 上海",
     madeWith: "Made with",

@@ -67,6 +67,20 @@ export function Footer() {
                   </Link>
                 </li>
               ))}
+              <li>
+                <p className="text-textMuted text-xs uppercase tracking-widest mb-2 mt-4 opacity-80">
+                  {t.common.products}
+                </p>
+                <a
+                  href={BRAND.harnessStudioUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-textSecondary hover:text-primary transition-colors duration-200 text-sm flex items-center gap-1 group w-fit"
+                >
+                  {t.nav.harness}
+                  <ArrowUpRight className="w-3 h-3 opacity-0 -translate-y-0.5 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200" />
+                </a>
+              </li>
             </ul>
           </div>
 

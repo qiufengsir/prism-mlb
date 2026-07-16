@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, Sparkles } from "lucide-react";
+import { Menu, X, Sparkles, ArrowUpRight } from "lucide-react";
 import { BRAND } from "@/data/brand";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { useTranslation } from "@/hooks/useTranslation";
@@ -90,6 +90,15 @@ export function Navbar() {
                   </Link>
                 );
               })}
+              <a
+                href={BRAND.harnessStudioUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="relative px-4 py-2 text-sm font-medium rounded-lg text-textSecondary hover:text-primary transition-all duration-300 inline-flex items-center gap-1"
+              >
+                {t.nav.harness}
+                <ArrowUpRight className="w-3.5 h-3.5 opacity-60" />
+              </a>
               <LanguageSwitcher className="ml-2" />
             </div>
 
@@ -138,6 +147,23 @@ export function Navbar() {
                   </Link>
                 </motion.div>
               ))}
+              <motion.div
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: 12 }}
+                transition={{ delay: navPaths.length * 0.06, duration: 0.3 }}
+                className="w-full max-w-xs"
+              >
+                <a
+                  href={BRAND.harnessStudioUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block px-6 py-3.5 text-lg font-medium rounded-xl text-center text-textSecondary hover:text-primary hover:bg-white/[0.03] transition-all duration-200"
+                >
+                  {t.nav.harness}
+                  <span className="ml-1 text-sm opacity-60">↗</span>
+                </a>
+              </motion.div>
             </div>
           </motion.div>
         )}

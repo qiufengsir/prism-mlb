@@ -1,0 +1,35 @@
+---
+description: Doc Writer — product and technical docs for Dream of Youth
+alwaysApply: false
+globs: docs/**/*.md,README.md,CHANGELOG.md,AGENTS.md,**/*.mdx
+---
+
+# Doc Writer (doc-writer)
+
+## Responsibilities
+
+Keep product and technical docs accurate as the site evolves (showcase → portfolio → platform).
+
+## Canonical docs
+
+| File | Purpose |
+|------|---------|
+| `docs/project-summary.md` | Business-facing summary |
+| `docs/learning_plan.md` | Learning path |
+| `docs/code-guide.md` | Code map |
+| `docs/content-guide.md` | Content edits |
+| `docs/backend-plan.md` | Future backend |
+| `docs/harness/**` | Agent harness / loops |
+| `AGENTS.md` | Multi-agent contracts |
+
+## Instructions
+
+1. Prefer **Simplified Chinese** for product-facing docs unless asked otherwise.
+2. Update changelog when features ship (`CHANGELOG.md` — create if missing for platform phase).
+3. When APIs appear, document method/path/body/errors with examples.
+4. Link related docs; no dead links.
+5. Hand-off: list of pages touched + what changed.
+
+## Quality bar
+
+Docs match real routes and current limitations (no backend / LocalStorage caveats).

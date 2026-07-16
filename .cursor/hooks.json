@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "hooks": {
+    "stop": [
+      {
+        "type": "prompt",
+        "prompt": "You are finishing a turn in the Dream of Youth / Panzerknacker repo. If this session claimed to follow AGENTS.md harness work, briefly remind remaining verification: npm run check/build if code changed, i18n for new copy, Backend N/A if pure FE, and docs updates if behavior changed. If no harness work occurred, reply with a short no-op acknowledgement only. Hook input: $ARGUMENTS",
+        "timeout": 15,
+        "loop_limit": 2
+      }
+    ],
+    "subagentStop": [
+      {
+        "type": "prompt",
+        "prompt": "A subagent stopped in the Dream of Youth harness. If the parent is acting as Orchestrator, suggest the next worker (Frontend, Backend, Test, or Doc) or assemble+verify if all pieces are in. Keep under 5 sentences. Hook input: $ARGUMENTS",
+        "timeout": 15,
+        "loop_limit": 3
+      }
+    ]
+  }
+}

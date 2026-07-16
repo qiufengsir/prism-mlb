@@ -28,11 +28,13 @@ export interface Translation {
     projects: string;
     media: string;
     about: string;
+    harness: string;
   };
   common: {
     viewAll: string;
     backToTop: string;
     quickLinks: string;
+    products: string;
     contactUs: string;
     location: string;
     madeWith: string;
