@@ -10,7 +10,6 @@ const navPaths = [
   { path: "/", key: "home" as const },
   { path: "/team", key: "team" as const },
   { path: "/works", key: "works" as const },
-  { path: "/projects", key: "projects" as const },
   { path: "/media", key: "media" as const },
   { path: "/about", key: "about" as const },
 ];

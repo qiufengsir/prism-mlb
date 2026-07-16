@@ -116,7 +116,24 @@ export interface Translation {
     empty: string;
     emptyCategory: string;
     author: string;
+    members: string;
+    techStack: string;
+    viewWork: string;
+    linkSoon: string;
+    flagshipLabel: string;
+    moreLabel: string;
+    participatedCount: string;
     categories: Record<string, string>;
+    status: {
+      live: string;
+      demo: string;
+      wip: string;
+    };
+    tiers: {
+      flagship: string;
+      core: string;
+      explore: string;
+    };
   };
   projects: {
     badge: string;

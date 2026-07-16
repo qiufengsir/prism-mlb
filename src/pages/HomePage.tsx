@@ -19,6 +19,7 @@ import { SEO } from "@/components/SEO";
 import { useStore } from "@/store/useStore";
 import { BRAND } from "@/data/brand";
 import { useTranslation } from "@/hooks/useTranslation";
+import { sortWorksByPriority } from "@/data/initialData";
 
 const capabilityIcons = [Bot, Workflow, Brain, Rocket];
 const capabilityColors = [
@@ -41,21 +42,12 @@ const quickNavConfig = [
   },
   {
     path: "/works",
-    icon: Palette,
+    icon: FolderGit2,
     key: "works" as const,
     color: "from-secondary/20 to-secondary/5",
     iconColor: "text-secondary",
     borderColor: "group-hover:border-secondary/30",
     glow: "group-hover:shadow-secondary/15",
-  },
-  {
-    path: "/projects",
-    icon: FolderGit2,
-    key: "projects" as const,
-    color: "from-accent/20 to-accent/5",
-    iconColor: "text-accent",
-    borderColor: "group-hover:border-accent/30",
-    glow: "group-hover:shadow-accent/10",
   },
   {
     path: "/media",
@@ -262,13 +254,14 @@ function CapabilitiesSection() {
 }
 
 function StatsSection() {
-  const { teamMembers, works, projects, media } = useStore();
+  const { teamMembers, works, media } = useStore();
   const { t } = useTranslation();
+  const proWorks = works.filter((w) => w.tier === "flagship" || w.tier === "core").length;
 
   const stats = [
     { icon: Users, value: teamMembers.length, label: t.home.statsTeam, suffix: "+", color: "from-primary to-glowPurple", shadow: "shadow-primary/20" },
-    { icon: Palette, value: works.length, label: t.home.statsWorks, suffix: "+", color: "from-secondary to-glowPink", shadow: "shadow-secondary/20" },
-    { icon: FolderGit2, value: projects.length, label: t.home.statsProjects, suffix: "+", color: "from-accent to-amber-400", shadow: "shadow-accent/15" },
+    { icon: FolderGit2, value: works.length, label: t.home.statsWorks, suffix: "+", color: "from-secondary to-glowPink", shadow: "shadow-secondary/20" },
+    { icon: Palette, value: proWorks, label: t.home.statsProjects, suffix: "+", color: "from-accent to-amber-400", shadow: "shadow-accent/15" },
     { icon: Image, value: media.length, label: t.home.statsMedia, suffix: "+", color: "from-glowPurple to-glowPink", shadow: "shadow-primary/15" },
   ];
 
@@ -307,10 +300,11 @@ function StatsSection() {
 }
 
 function FeaturedSection() {
-  const { works, projects } = useStore();
+  const { works } = useStore();
   const { t } = useTranslation();
-  const featuredWorks = works.slice(0, 3);
-  const featuredProjects = projects.slice(0, 2);
+  const sorted = sortWorksByPriority(works);
+  const flagship = sorted.find((w) => w.tier === "flagship");
+  const moreWorks = sorted.filter((w) => w.id !== flagship?.id).slice(0, 3);
 
   return (
     <section className="py-24 md:py-36">
@@ -325,19 +319,80 @@ function FeaturedSection() {
           </p>
         </AnimatedSection>
 
-        <div className="space-y-20">
-          {featuredWorks.length > 0 && (
+        <div className="space-y-16">
+          {flagship && (
             <div>
               <AnimatedSection className="flex items-center gap-3 mb-8">
-                <Palette className="w-5 h-5 text-secondary" />
-                <h3 className="font-display text-xl font-bold text-textPrimary">{t.home.featuredWorks}</h3>
+                <FolderGit2 className="w-5 h-5 text-accent" />
+                <h3 className="font-display text-xl font-bold text-textPrimary">
+                  {t.home.featuredWorks}
+                </h3>
+              </AnimatedSection>
+              <AnimatedSection>
+                <Link to="/works" className="group block">
+                  <div className="glass-card rounded-2xl overflow-hidden gradient-border-hover transition-all duration-500 hover:-translate-y-1 md:grid md:grid-cols-2">
+                    <div className="aspect-video md:aspect-auto md:min-h-[260px] overflow-hidden">
+                      <img
+                        src={flagship.cover}
+                        alt={flagship.title}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                      />
+                    </div>
+                    <div className="p-6 md:p-8 flex flex-col justify-center">
+                      <div className="flex flex-wrap gap-2 mb-3">
+                        <span className="text-xs font-semibold text-accent bg-accent/[0.1] px-2.5 py-1 rounded-full tracking-wide">
+                          {t.works.tiers.flagship}
+                        </span>
+                        <span className="text-xs font-semibold text-secondary bg-secondary/[0.08] px-2.5 py-1 rounded-full tracking-wide">
+                          {t.works.categories[flagship.category] ?? flagship.category}
+                        </span>
+                      </div>
+                      <h4 className="font-display text-2xl font-bold text-textPrimary group-hover:text-primary transition-colors duration-300 tracking-tight">
+                        {flagship.title}
+                      </h4>
+                      <p className="text-textSecondary text-sm mt-3 line-clamp-3 leading-relaxed">
+                        {flagship.description}
+                      </p>
+                      <div className="flex flex-wrap gap-2 mt-5">
+                        {flagship.techStack.slice(0, 4).map((tech) => (
+                          <span
+                            key={tech}
+                            className="text-xs text-textMuted bg-white/[0.04] px-2.5 py-1 rounded-lg border border-white/[0.04]"
+                          >
+                            {tech}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </Link>
+              </AnimatedSection>
+            </div>
+          )}
+
+          {moreWorks.length > 0 && (
+            <div>
+              <AnimatedSection className="flex items-center justify-between gap-3 mb-8">
+                <div className="flex items-center gap-3">
+                  <Palette className="w-5 h-5 text-secondary" />
+                  <h3 className="font-display text-xl font-bold text-textPrimary">
+                    {t.home.featuredProjects}
+                  </h3>
+                </div>
+                <Link
+                  to="/works"
+                  className="text-sm text-primary font-medium inline-flex items-center gap-1 hover:gap-2 transition-all"
+                >
+                  {t.common.viewAll}
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
               </AnimatedSection>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-                {featuredWorks.map((work, index) => (
+                {moreWorks.map((work, index) => (
                   <AnimatedSection key={work.id} delay={index * 0.1}>
-                    <Link to="/works" className="group block">
-                      <div className="glass-card rounded-2xl overflow-hidden gradient-border-hover transition-all duration-500 hover:-translate-y-1">
-                        <div className="aspect-[4/3] overflow-hidden">
+                    <Link to="/works" className="group block h-full">
+                      <div className="glass-card rounded-2xl overflow-hidden gradient-border-hover transition-all duration-500 hover:-translate-y-1 h-full">
+                        <div className="aspect-video overflow-hidden">
                           <img
                             src={work.cover}
                             alt={work.title}
@@ -345,8 +400,8 @@ function FeaturedSection() {
                           />
                         </div>
                         <div className="p-5">
-                          <span className="text-xs font-semibold text-secondary bg-secondary/[0.08] px-2.5 py-1 rounded-full tracking-wide uppercase">
-                            {work.category}
+                          <span className="text-xs font-semibold text-secondary bg-secondary/[0.08] px-2.5 py-1 rounded-full tracking-wide">
+                            {t.works.categories[work.category] ?? work.category}
                           </span>
                           <h4 className="font-semibold text-textPrimary mt-3 group-hover:text-primary transition-colors duration-300">
                             {work.title}
@@ -354,50 +409,6 @@ function FeaturedSection() {
                           <p className="text-textSecondary text-sm mt-2 line-clamp-2 leading-relaxed">
                             {work.description}
                           </p>
-                        </div>
-                      </div>
-                    </Link>
-                  </AnimatedSection>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {featuredProjects.length > 0 && (
-            <div>
-              <AnimatedSection className="flex items-center gap-3 mb-8">
-                <FolderGit2 className="w-5 h-5 text-accent" />
-                <h3 className="font-display text-xl font-bold text-textPrimary">{t.home.featuredProjects}</h3>
-              </AnimatedSection>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                {featuredProjects.map((project, index) => (
-                  <AnimatedSection key={project.id} delay={index * 0.1}>
-                    <Link to="/projects" className="group block">
-                      <div className="glass-card rounded-2xl overflow-hidden gradient-border-hover transition-all duration-500 hover:-translate-y-1">
-                        <div className="aspect-video overflow-hidden">
-                          <img
-                            src={project.cover}
-                            alt={project.title}
-                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
-                          />
-                        </div>
-                        <div className="p-5">
-                          <h4 className="font-semibold text-textPrimary text-lg group-hover:text-primary transition-colors duration-300">
-                            {project.title}
-                          </h4>
-                          <p className="text-textSecondary text-sm mt-2 line-clamp-2 leading-relaxed">
-                            {project.description}
-                          </p>
-                          <div className="flex flex-wrap gap-2 mt-4">
-                            {project.techStack.slice(0, 4).map((tech) => (
-                              <span
-                                key={tech}
-                                className="text-xs text-textMuted bg-white/[0.04] px-2.5 py-1 rounded-lg border border-white/[0.04]"
-                              >
-                                {tech}
-                              </span>
-                            ))}
-                          </div>
                         </div>
                       </div>
                     </Link>
@@ -428,7 +439,7 @@ function QuickNavSection() {
           </p>
         </AnimatedSection>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 md:gap-5">
           {quickNavConfig.map((item, index) => (
             <AnimatedSection key={item.path} delay={index * 0.1}>
               <Link

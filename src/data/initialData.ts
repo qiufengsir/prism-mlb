@@ -1,3 +1,5 @@
+import { BRAND } from "@/data/brand";
+
 export interface TeamMember {
   id: string;
   name: string;
@@ -14,17 +16,30 @@ export interface TeamMember {
   joinDate: string;
 }
 
+/** 展示优先级：flagship 第一序列置顶，core 专业作品，explore 探索/轻量 */
+export type WorkTier = "flagship" | "core" | "explore";
+
+/** 作品状态 */
+export type WorkStatus = "live" | "demo" | "wip";
+
 export interface Work {
   id: string;
   title: string;
+  /** 分类键：专业工具 / Web / App / Demo */
   category: string;
+  tier: WorkTier;
+  /** 同 tier 内排序，越小越靠前 */
+  order: number;
   cover: string;
-  images: string[];
   description: string;
-  author: string;
+  techStack: string[];
+  members: string[];
+  link: string;
+  status: WorkStatus;
   date: string;
 }
 
+/** @deprecated 已合并进 Work；保留类型以免旧 persist 数据报错 */
 export interface Project {
   id: string;
   title: string;
@@ -43,6 +58,22 @@ export interface MediaItem {
   thumbnail: string;
   title: string;
   date: string;
+}
+
+export const WORK_CATEGORIES = ["全部", "专业工具", "Web", "App", "Demo"] as const;
+
+export const TIER_ORDER: Record<WorkTier, number> = {
+  flagship: 0,
+  core: 1,
+  explore: 2,
+};
+
+export function sortWorksByPriority(works: Work[]): Work[] {
+  return [...works].sort((a, b) => {
+    const byTier = TIER_ORDER[a.tier] - TIER_ORDER[b.tier];
+    if (byTier !== 0) return byTier;
+    return a.order - b.order;
+  });
 }
 
 export const initialTeamMembers: TeamMember[] = [
@@ -101,90 +132,69 @@ export const initialTeamMembers: TeamMember[] = [
 
 export const initialWorks: Work[] = [
   {
-    id: "1",
-    title: "品牌视觉识别系统",
-    category: "设计",
-    cover: "https://images.unsplash.com/photo-1561070791-2526d30994b5?w=800&h=600&fit=crop",
-    images: [
-      "https://images.unsplash.com/photo-1561070791-2526d30994b5?w=800&h=600&fit=crop",
-      "https://images.unsplash.com/photo-1558655146-9f40138edfeb?w=800&h=600&fit=crop",
-    ],
-    description: "为科技初创公司打造的完整品牌视觉识别系统，包含Logo设计、色彩体系、字体规范和应用场景。",
-    author: "林晓梦",
-    date: "2024-01-15",
+    id: "harness-studio",
+    title: "Harness Studio",
+    category: "专业工具",
+    tier: "flagship",
+    order: 0,
+    cover: "https://images.unsplash.com/photo-1555949963-aa79dcee981c?w=1200&h=675&fit=crop",
+    description:
+      "团队旗舰作品：面向 AI 编程的 Harness 工作流与 Skills 编排空间。把 Agent、规则与交付流程收成可复用的专业工具链。",
+    techStack: ["React", "TypeScript", "AI Agent", "Harness", "Cloudflare"],
+    members: ["邓茂(Jason)", "冯郭彬(Benett)"],
+    link: BRAND.harnessStudioUrl,
+    status: "live",
+    date: "2026-06-01",
   },
   {
-    id: "2",
-    title: "城市光影",
-    category: "摄影",
-    cover: "https://images.unsplash.com/photo-1514565131-fce0801e5785?w=800&h=600&fit=crop",
-    images: [
-      "https://images.unsplash.com/photo-1514565131-fce0801e5785?w=800&h=600&fit=crop",
-      "https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=800&h=600&fit=crop",
-    ],
-    description: "捕捉城市夜晚的光影变化，展现都市生活的独特魅力。",
-    author: "王诗涵",
-    date: "2024-02-20",
+    id: "court-see",
+    title: "球场见 · 篮球萌新战术学习平台",
+    category: "Demo",
+    tier: "explore",
+    order: 1,
+    cover: "https://images.unsplash.com/photo-1546519638-68e109498ffc?w=800&h=600&fit=crop",
+    description:
+      "面向篮球萌新的战术学习轻站，纯 HTML 快速落地。演示「想法 → 可玩 Demo」的 AI 辅助交付节奏。",
+    techStack: ["HTML", "CSS", "JavaScript"],
+    members: ["Panzerknacker"],
+    link: "",
+    status: "demo",
+    date: "2026-05-01",
   },
   {
-    id: "3",
-    title: "创意短片《追梦》",
-    category: "视频",
-    cover: "https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=800&h=600&fit=crop",
-    images: [
-      "https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=800&h=600&fit=crop",
-    ],
-    description: "关于年轻人追逐梦想的励志短片，展现青春的无限可能。",
-    author: "陈逸风",
-    date: "2024-03-08",
+    id: "prism-fitness",
+    title: "Prism Fitness",
+    category: "App",
+    tier: "core",
+    order: 0,
+    cover: "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=800&h=600&fit=crop",
+    description:
+      "健身向手机应用 prism_fitness_app。围绕训练计划与习惯养成，探索 AI 辅助下的移动端产品迭代。",
+    techStack: ["React Native", "TypeScript", "AI"],
+    members: ["Panzerknacker"],
+    link: "",
+    status: "wip",
+    date: "2026-06-15",
   },
   {
-    id: "4",
-    title: "插画系列：自然之声",
-    category: "设计",
-    cover: "https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=800&h=600&fit=crop",
-    images: [
-      "https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=800&h=600&fit=crop",
-      "https://images.unsplash.com/photo-1549490349-8643362247b5?w=800&h=600&fit=crop",
-    ],
-    description: "以自然为主题的插画系列，用色彩和线条诠释大自然的美妙。",
-    author: "王诗涵",
-    date: "2024-03-25",
+    id: "virtual-ai-gear",
+    title: "虚拟 AI 配备站",
+    category: "Web",
+    tier: "core",
+    order: 1,
+    cover: "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&h=600&fit=crop",
+    description:
+      "虚拟 AI 配备主题网站，展示装备/能力配置与产品叙事。Web 端交互与品牌表达并重。",
+    techStack: ["React", "TypeScript", "Vite"],
+    members: ["Panzerknacker"],
+    link: "",
+    status: "wip",
+    date: "2026-07-01",
   },
 ];
 
-export const initialProjects: Project[] = [
-  {
-    id: "1",
-    title: "智能办公平台",
-    cover: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&h=600&fit=crop",
-    description: "基于AI技术的智能办公协作平台，提升团队工作效率，支持实时协作、智能任务分配和数据分析。",
-    techStack: ["React", "TypeScript", "Node.js", "PostgreSQL", "OpenAI API"],
-    members: ["陈逸风", "张远航", "林晓梦"],
-    link: "https://github.com",
-    date: "2024-01-10",
-  },
-  {
-    id: "2",
-    title: "电商平台 redesign",
-    cover: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800&h=600&fit=crop",
-    description: "为知名电商平台进行全面的用户体验 redesign，提升转化率和用户满意度。",
-    techStack: ["Vue.js", "Figma", "Tailwind CSS", "A/B Testing"],
-    members: ["林晓梦", "王诗涵", "张远航"],
-    link: "https://github.com",
-    date: "2024-02-15",
-  },
-  {
-    id: "3",
-    title: "数据可视化大屏",
-    cover: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&h=600&fit=crop",
-    description: "企业级数据可视化大屏解决方案，实时展示业务数据，支持多维度分析和交互探索。",
-    techStack: ["React", "D3.js", "WebSocket", "Redis"],
-    members: ["陈逸风", "张远航"],
-    link: "https://github.com",
-    date: "2024-03-20",
-  },
-];
+/** 已并入作品页，保持空数组以兼容旧 persist 字段 */
+export const initialProjects: Project[] = [];
 
 export const initialMedia: MediaItem[] = [
   {

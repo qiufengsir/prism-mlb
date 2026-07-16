@@ -6,7 +6,6 @@ import { useTranslation } from "@/hooks/useTranslation";
 const footerPaths = [
   { path: "/team", key: "team" as const },
   { path: "/works", key: "works" as const },
-  { path: "/projects", key: "projects" as const },
   { path: "/media", key: "media" as const },
   { path: "/about", key: "about" as const },
 ];
