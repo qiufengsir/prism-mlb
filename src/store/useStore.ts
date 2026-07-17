@@ -78,7 +78,7 @@ export const useStore = create<AppState>()(
     }),
     {
       // bump key so showcase content (works tiers / real projects) replaces stale LocalStorage
-      name: "dream-of-youth-storage-v2",
+      name: "dream-of-youth-storage-v3",
     }
   )
 );
