@@ -5,12 +5,8 @@ export const BRAND = {
   taglineZh: "用 AI，点亮年轻人的梦想",
   teamName: "Panzerknacker Team",
   siteUrl: "https://prism-mlb.top",
-  /**
-   * 独立分区：Harness Studio
-   * 子域名绑好后改回 https://harness.prism-mlb.top
-   * 步骤见 docs/harness-subdomain-setup.md
-   */
-  harnessStudioUrl: "https://harnessstudio.15196771992.workers.dev",
+  /** 独立分区：Harness Studio — docs/harness-subdomain-setup.md */
+  harnessStudioUrl: "https://harness.prism-mlb.top",
 } as const;
 
 export const BRAND_SEO = {
