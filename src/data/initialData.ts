@@ -167,8 +167,8 @@ export const initialTeamMembers: TeamMember[] = [
   },
   {
     id: "5",
-    slug: "tulip",
-    name: "郁嘉欣(Tulip)",
+    slug: "alex",
+    name: "郁嘉欣(Alex)",
     role: "嵌入式软件工程师",
     avatar: "",
     bio: "嵌入式软件工程师，在 AI 落地方面有扎实心得。擅长把日常工作拆成可复用步骤，用 AI 把重复劳动转化为自动化流程。",
