@@ -3,6 +3,7 @@ import react from '@vitejs/plugin-react'
 import tsconfigPaths from "vite-tsconfig-paths";
 import path from 'path'
 import prerenderStatic from 'vite-plugin-prerender-static'
+import { initialTeamMembers, initialWorks } from './src/data/initialData'
 
 const SITE_URL = 'https://prism-mlb.top'
 const BRAND_NAME = 'Panzerknacker'
@@ -18,6 +19,18 @@ const routeContent: Record<string, string> = {
   '/projects': `<main><h1>项目案例</h1><p>深入了解 ${BRAND_NAME} 的项目案例与解决方案。</p></main>`,
   '/media': `<main><h1>媒体库</h1><p>探索 ${BRAND_NAME} 的图片、视频与品牌资源。</p></main>`,
   '/about': `<main><h1>关于我们</h1><p>了解 ${BRAND_NAME} 的愿景、使命与发展历程。</p></main>`,
+  ...Object.fromEntries(
+    initialTeamMembers.map((m) => [
+      `/team/${m.slug}`,
+      `<main><h1>${m.name}</h1><p>${m.role}</p></main>`,
+    ])
+  ),
+  ...Object.fromEntries(
+    initialWorks.map((w) => [
+      `/works/${w.id}`,
+      `<main><h1>${w.title}</h1><p>${w.description.slice(0, 120)}</p></main>`,
+    ])
+  ),
 }
 
 const routes = [
@@ -93,6 +106,30 @@ const routes = [
       robots: 'index, follow',
     },
   },
+  ...initialTeamMembers.map((member) => ({
+    path: `/team/${member.slug}`,
+    tags: {
+      title: `${member.name} — ${BRAND_NAME} 团队成员`,
+      description: `${member.role}。${member.bio.slice(0, 120)}`,
+      keywords: `${BRAND_NAME}, ${member.name}, 团队介绍, AI Agent`,
+      url: `${SITE_URL}/team/${member.slug}`,
+      canonical: `${SITE_URL}/team/${member.slug}`,
+      author: BRAND_TEAM,
+      robots: 'index, follow',
+    },
+  })),
+  ...initialWorks.map((work) => ({
+    path: `/works/${work.id}`,
+    tags: {
+      title: `${work.title} — ${BRAND_NAME} 作品`,
+      description: work.description.slice(0, 160),
+      keywords: `${BRAND_NAME}, ${work.title}, 作品, AI Agent`,
+      url: `${SITE_URL}/works/${work.id}`,
+      canonical: `${SITE_URL}/works/${work.id}`,
+      author: BRAND_TEAM,
+      robots: 'index, follow',
+    },
+  })),
 ]
 
 // https://vite.dev/config/

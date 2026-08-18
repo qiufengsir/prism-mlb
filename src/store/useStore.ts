@@ -9,6 +9,7 @@ import {
   initialWorks,
   initialProjects,
   initialMedia,
+  slugifyMemberName,
 } from "@/data/initialData";
 
 interface AppState {
@@ -16,7 +17,7 @@ interface AppState {
   works: Work[];
   projects: Project[];
   media: MediaItem[];
-  addTeamMember: (member: Omit<TeamMember, "id">) => void;
+  addTeamMember: (member: Omit<TeamMember, "id" | "slug">) => void;
   removeTeamMember: (id: string) => void;
   addWork: (work: Omit<Work, "id">) => void;
   removeWork: (id: string) => void;
@@ -37,9 +38,21 @@ export const useStore = create<AppState>()(
       media: initialMedia,
 
       addTeamMember: (member) =>
-        set((state) => ({
-          teamMembers: [...state.teamMembers, { ...member, id: generateId() }],
-        })),
+        set((state) => {
+          const baseSlug = slugifyMemberName(member.name);
+          const existingSlugs = new Set(state.teamMembers.map((m) => m.slug));
+          let slug = baseSlug;
+          let n = 2;
+          while (existingSlugs.has(slug)) {
+            slug = `${baseSlug}-${n++}`;
+          }
+          return {
+            teamMembers: [
+              ...state.teamMembers,
+              { ...member, id: generateId(), slug },
+            ],
+          };
+        }),
 
       removeTeamMember: (id) =>
         set((state) => ({
@@ -78,7 +91,7 @@ export const useStore = create<AppState>()(
     }),
     {
       // bump key so showcase content (works tiers / real projects) replaces stale LocalStorage
-      name: "dream-of-youth-storage-v3",
+      name: "dream-of-youth-storage-v5",
     }
   )
 );

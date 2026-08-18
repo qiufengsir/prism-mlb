@@ -29,6 +29,7 @@ export const zh: Translation = {
     required: "必填",
     viewDetails: "查看详情",
     hideDetails: "收起详情",
+    back: "返回",
   },
   seo: {
     home: {
@@ -64,6 +65,24 @@ export const zh: Translation = {
       title: "关于我们 — Panzerknacker",
       description: "了解 Panzerknacker 的愿景与使命：Use AI to fulfill the dreams of young people.",
       keywords: "Panzerknacker, Prism, 关于我们, 愿景, AI Agent",
+    },
+    memberProfile: {
+      title: "{{name}} — Panzerknacker 团队成员",
+      description: "{{role}}。{{bio}}",
+      keywords: "Panzerknacker, {{name}}, 团队成员, AI Agent",
+    },
+    workDetail: {
+      title: "{{title}} — Panzerknacker 作品",
+      description: "浏览 Panzerknacker 团队作品详情。",
+      keywords: "Panzerknacker, {{title}}, 作品, AI Agent",
+    },
+    memberNotFound: {
+      title: "成员未找到 — Panzerknacker",
+      description: "该团队成员页面不存在。",
+    },
+    workNotFound: {
+      title: "作品未找到 — Panzerknacker",
+      description: "该作品页面不存在。",
     },
   },
   home: {
@@ -138,6 +157,11 @@ export const zh: Translation = {
     cancel: "取消",
     joinDate: "加入时间",
     website: "网站",
+    backToTeam: "返回团队",
+    worksBy: "{{name}} 参与的作品",
+    noWorks: "更多作品筹备中，敬请期待。",
+    notFound: "未找到该成员",
+    contactLinks: "联系方式",
   },
   works: {
     badge: "作品展示",
@@ -172,6 +196,8 @@ export const zh: Translation = {
       core: "专业",
       explore: "探索",
     },
+    backToWorks: "返回作品",
+    notFound: "未找到该作品",
   },
   projects: {
     badge: "作品展示",
@@ -271,6 +297,11 @@ export const zh: Translation = {
       role: "Counselor",
       bio: "产品顾问，帮助团队把「能做」变成「值得做」。数据驱动的产品思维，为项目提供方向建议与复盘支持。",
       skills: ["产品规划", "用户研究", "数据分析"],
+    },
+    "5": {
+      role: "嵌入式软件工程师",
+      bio: "嵌入式软件工程师，在 AI 落地方面有扎实心得。擅长把日常工作拆成可复用步骤，用 AI 把重复劳动转化为自动化流程。",
+      skills: ["嵌入式", "AI 自动化", "工作流", "软件工程"],
     },
   },
 };

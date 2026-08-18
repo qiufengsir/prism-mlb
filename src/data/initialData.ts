@@ -1,7 +1,9 @@
-import { BRAND } from "@/data/brand";
+import { BRAND } from "./brand";
 
 export interface TeamMember {
   id: string;
+  /** URL 友好标识，如 jason、lyn */
+  slug: string;
   name: string;
   role: string;
   avatar: string;
@@ -33,7 +35,8 @@ export interface Work {
   cover: string;
   description: string;
   techStack: string[];
-  members: string[];
+  /** 参与成员的 TeamMember.id */
+  memberIds: string[];
   link: string;
   status: WorkStatus;
   date: string;
@@ -76,9 +79,40 @@ export function sortWorksByPriority(works: Work[]): Work[] {
   });
 }
 
+/** 从姓名生成 slug，优先取括号内英文名 */
+export function slugifyMemberName(name: string): string {
+  const paren = name.match(/\(([^)]+)\)/);
+  const base = paren?.[1] ?? name;
+  const slug = base
+    .toLowerCase()
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+  return slug || "member";
+}
+
+export function getMemberBySlug(
+  members: TeamMember[],
+  slug: string
+): TeamMember | undefined {
+  return members.find((m) => m.slug === slug);
+}
+
+export function getWorkBySlug(works: Work[], slug: string): Work | undefined {
+  return works.find((w) => w.id === slug);
+}
+
+export function getWorksForMember(works: Work[], memberId: string): Work[] {
+  return sortWorksByPriority(
+    works.filter((w) => w.memberIds.includes(memberId))
+  );
+}
+
 export const initialTeamMembers: TeamMember[] = [
   {
     id: "1",
+    slug: "jason",
     name: "邓茂(Jason)",
     role: "队长 · Originator",
     avatar: "",
@@ -92,6 +126,7 @@ export const initialTeamMembers: TeamMember[] = [
   },
   {
     id: "2",
+    slug: "benett",
     name: "冯郭彬(Benett)",
     role: "技术负责人",
     avatar: "",
@@ -105,6 +140,7 @@ export const initialTeamMembers: TeamMember[] = [
   },
   {
     id: "3",
+    slug: "lyn",
     name: "杨霖(Lyn)",
     role: "视觉设计师",
     avatar: "",
@@ -117,6 +153,7 @@ export const initialTeamMembers: TeamMember[] = [
   },
   {
     id: "4",
+    slug: "heinz",
     name: "Heinz",
     role: "Counselor",
     avatar: "",
@@ -127,6 +164,17 @@ export const initialTeamMembers: TeamMember[] = [
       email: "15196771992@139.com",
     },
     joinDate: "2026-05-27",
+  },
+  {
+    id: "5",
+    slug: "tulip",
+    name: "郁嘉欣(Tulip)",
+    role: "嵌入式软件工程师",
+    avatar: "",
+    bio: "嵌入式软件工程师，在 AI 落地方面有扎实心得。擅长把日常工作拆成可复用步骤，用 AI 把重复劳动转化为自动化流程。",
+    skills: ["嵌入式", "AI 自动化", "工作流", "软件工程"],
+    social: {},
+    joinDate: "2026-08-18",
   },
 ];
 
@@ -141,7 +189,7 @@ export const initialWorks: Work[] = [
     description:
       "Jason 独立打造的旗舰作品：面向 AI 编程的 Harness 工作流与 Skills 编排空间。把 Agent、规则与交付流程收成可复用的专业工具链。",
     techStack: ["React", "TypeScript", "AI Agent", "Harness", "Cloudflare"],
-    members: ["邓茂(Jason)"],
+    memberIds: ["1"],
     link: BRAND.harnessStudioUrl,
     status: "live",
     date: "2026-06-01",
@@ -156,7 +204,7 @@ export const initialWorks: Work[] = [
     description:
       "面向篮球萌新的战术学习轻站，纯 HTML 快速落地。演示「想法 → 可玩 Demo」的 AI 辅助交付节奏。",
     techStack: ["HTML", "CSS", "JavaScript"],
-    members: ["杨霖(Lyn)"],
+    memberIds: ["3"],
     link: "",
     status: "demo",
     date: "2026-05-01",
@@ -171,7 +219,7 @@ export const initialWorks: Work[] = [
     description:
       "Jason 基于 Harness Studio 工作流协助开发的健身向手机应用。围绕训练计划与习惯养成，探索 AI 辅助下的移动端产品迭代。",
     techStack: ["React Native", "TypeScript", "AI", "Harness"],
-    members: ["邓茂(Jason)"],
+    memberIds: ["1"],
     link: "",
     status: "wip",
     date: "2026-06-15",
@@ -186,7 +234,7 @@ export const initialWorks: Work[] = [
     description:
       "AI 动漫陪伴主题网站，围绕虚拟角色互动与陪伴体验展开。Web 端交互与角色叙事并重。",
     techStack: ["React", "TypeScript", "Vite"],
-    members: ["冯郭彬(Benett)"],
+    memberIds: ["2"],
     link: "",
     status: "wip",
     date: "2026-07-01",

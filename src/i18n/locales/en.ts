@@ -29,6 +29,7 @@ export const en: Translation = {
     required: "Required",
     viewDetails: "View details",
     hideDetails: "Hide details",
+    back: "Back",
   },
   seo: {
     home: {
@@ -64,6 +65,24 @@ export const en: Translation = {
       title: "About — Panzerknacker",
       description: "Learn about Panzerknacker's vision and mission: Use AI to fulfill the dreams of young people.",
       keywords: "Panzerknacker, Prism, about, vision, AI Agent",
+    },
+    memberProfile: {
+      title: "{{name}} — Panzerknacker Team",
+      description: "{{role}}. {{bio}}",
+      keywords: "Panzerknacker, {{name}}, team member, AI Agent",
+    },
+    workDetail: {
+      title: "{{title}} — Panzerknacker Works",
+      description: "Explore this work from the Panzerknacker team.",
+      keywords: "Panzerknacker, {{title}}, works, AI Agent",
+    },
+    memberNotFound: {
+      title: "Member Not Found — Panzerknacker",
+      description: "This team member page does not exist.",
+    },
+    workNotFound: {
+      title: "Work Not Found — Panzerknacker",
+      description: "This work page does not exist.",
     },
   },
   home: {
@@ -138,6 +157,11 @@ export const en: Translation = {
     cancel: "Cancel",
     joinDate: "Joined",
     website: "Website",
+    backToTeam: "Back to Team",
+    worksBy: "Works by {{name}}",
+    noWorks: "More works coming soon.",
+    notFound: "Member not found",
+    contactLinks: "Contact",
   },
   works: {
     badge: "Works",
@@ -172,6 +196,8 @@ export const en: Translation = {
       core: "Core",
       explore: "Explore",
     },
+    backToWorks: "Back to Works",
+    notFound: "Work not found",
   },
   projects: {
     badge: "Works",
@@ -271,6 +297,11 @@ export const en: Translation = {
       role: "Counselor",
       bio: "Product advisor helping the team focus on what matters. Data-driven thinking with direction and retrospective support.",
       skills: ["Product Planning", "User Research", "Data Analysis"],
+    },
+    "5": {
+      role: "Embedded Software Engineer",
+      bio: "Embedded software engineer with a strong feel for applying AI at work. Turns recurring tasks into reusable steps and automates them with AI-driven workflows.",
+      skills: ["Embedded", "AI Automation", "Workflows", "Software Engineering"],
     },
   },
 };

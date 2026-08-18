@@ -1,20 +1,19 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Plus,
   X,
-  Github,
-  Mail,
-  Globe,
   Trash2,
   User,
   Briefcase,
   FileText,
   Tag,
   Users,
-  Sparkles,
+  ArrowRight,
 } from "lucide-react";
 import { AnimatedSection } from "@/components/AnimatedSection";
+import { MemberAvatar } from "@/components/MemberAvatar";
 import { SEO } from "@/components/SEO";
 import { useStore } from "@/store/useStore";
 import { getMemberLocale } from "@/i18n";
@@ -22,7 +21,6 @@ import { useTranslation } from "@/hooks/useTranslation";
 import type { TeamMember } from "@/data/initialData";
 
 function TeamCard({ member, onDelete }: { member: TeamMember; onDelete: (id: string) => void }) {
-  const [isExpanded, setIsExpanded] = useState(false);
   const { locale, t } = useTranslation();
   const localized = getMemberLocale(locale, member.id);
   const role = localized?.role ?? member.role;
@@ -32,37 +30,30 @@ function TeamCard({ member, onDelete }: { member: TeamMember; onDelete: (id: str
   return (
     <motion.div
       layout
-      className="glass-card rounded-2xl overflow-hidden gradient-border-hover transition-all duration-500 group"
+      className="glass-card rounded-2xl overflow-hidden gradient-border-hover transition-all duration-500 group h-full"
     >
-      <div className="p-6">
+      <Link to={`/team/${member.slug}`} className="block p-6 h-full">
         <div className="flex items-start justify-between mb-4">
-          <div className="relative">
-            <div className="w-20 h-20 rounded-2xl overflow-hidden ring-2 ring-white/[0.06] relative">
-              {member.avatar ? (
-                <img
-                  src={member.avatar}
-                  alt={member.name}
-                  className="w-full h-full object-cover"
-                />
-              ) : (
-                <div className="w-full h-full bg-gradient-to-br from-primary/30 to-secondary/30 flex items-center justify-center">
-                  <User className="w-8 h-8 text-white/40" />
-                </div>
-              )}
-            </div>
-            <div className="absolute -bottom-1 -right-1 w-7 h-7 bg-gradient-to-br from-primary to-secondary rounded-full flex items-center justify-center ring-2 ring-background">
-              <Sparkles className="w-3 h-3 text-white" />
-            </div>
-          </div>
+          <MemberAvatar
+            member={member}
+            size="md"
+            layoutId={`member-avatar-${member.id}`}
+          />
           <button
-            onClick={() => onDelete(member.id)}
+            type="button"
+            onClick={(e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              onDelete(member.id);
+            }}
             className="p-2 text-textMuted hover:text-red-400 opacity-0 group-hover:opacity-100 transition-all duration-200 hover:bg-red-400/[0.08] rounded-lg"
+            aria-label={t.common.delete}
           >
             <Trash2 className="w-4 h-4" />
           </button>
         </div>
 
-        <h3 className="font-display font-bold text-lg text-textPrimary mb-1 tracking-tight">
+        <h3 className="font-display font-bold text-lg text-textPrimary mb-1 tracking-tight group-hover:text-primary transition-colors">
           {member.name}
         </h3>
         <p className="text-primary text-sm font-medium mb-3 bg-primary/[0.06] inline-block px-2.5 py-0.5 rounded-full">
@@ -73,7 +64,7 @@ function TeamCard({ member, onDelete }: { member: TeamMember; onDelete: (id: str
           {bio}
         </p>
 
-        <div className="flex flex-wrap gap-1.5 mb-4">
+        <div className="flex flex-wrap gap-1.5 mb-5">
           {skills.slice(0, 3).map((skill) => (
             <span
               key={skill}
@@ -89,64 +80,11 @@ function TeamCard({ member, onDelete }: { member: TeamMember; onDelete: (id: str
           )}
         </div>
 
-        <button
-          onClick={() => setIsExpanded(!isExpanded)}
-          className="text-primary text-sm font-medium hover:underline underline-offset-4 transition-all"
-        >
-          {isExpanded ? t.common.hideDetails : t.common.viewDetails}
-        </button>
-      </div>
-
-      <AnimatePresence>
-        {isExpanded && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            className="overflow-hidden"
-          >
-            <div className="px-6 pb-6 border-t border-white/[0.04] pt-5">
-              <div className="flex flex-wrap gap-3">
-                {member.social.github && (
-                  <a
-                    href={member.social.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-2 text-textSecondary hover:text-primary transition-colors text-sm bg-white/[0.03] px-3 py-1.5 rounded-lg"
-                  >
-                    <Github className="w-4 h-4" />
-                    GitHub
-                  </a>
-                )}
-                {member.social.email && (
-                  <a
-                    href={`mailto:${member.social.email}`}
-                    className="flex items-center gap-2 text-textSecondary hover:text-primary transition-colors text-sm bg-white/[0.03] px-3 py-1.5 rounded-lg"
-                  >
-                    <Mail className="w-4 h-4" />
-                    {t.team.email}
-                  </a>
-                )}
-                {member.social.website && (
-                  <a
-                    href={member.social.website}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-2 text-textSecondary hover:text-primary transition-colors text-sm bg-white/[0.03] px-3 py-1.5 rounded-lg"
-                  >
-                    <Globe className="w-4 h-4" />
-                    {t.team.website}
-                  </a>
-                )}
-              </div>
-              <p className="text-textMuted text-xs mt-5">
-                {t.team.joinDate}：{member.joinDate}
-              </p>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+        <span className="inline-flex items-center gap-1.5 text-primary text-sm font-medium group-hover:gap-2.5 transition-all">
+          {t.common.viewDetails}
+          <ArrowRight className="w-4 h-4" />
+        </span>
+      </Link>
     </motion.div>
   );
 }
@@ -158,7 +96,7 @@ function AddMemberModal({
 }: {
   isOpen: boolean;
   onClose: () => void;
-  onAdd: (member: Omit<TeamMember, "id">) => void;
+  onAdd: (member: Omit<TeamMember, "id" | "slug">) => void;
 }) {
   const { t } = useTranslation();
   const [formData, setFormData] = useState({
@@ -206,6 +144,8 @@ function AddMemberModal({
     });
     onClose();
   };
+
+  if (!isOpen) return null;
 
   return (
     <motion.div

@@ -1,14 +1,16 @@
 import { useMemo, useState } from "react";
+import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  X,
   Sparkles,
   Trash2,
   ExternalLink,
   Users,
   Layers,
+  ArrowRight,
 } from "lucide-react";
 import { AnimatedSection } from "@/components/AnimatedSection";
+import { WorkStatusBadge } from "@/components/WorkDetailContent";
 import { SEO } from "@/components/SEO";
 import { useStore } from "@/store/useStore";
 import { useTranslation } from "@/hooks/useTranslation";
@@ -16,150 +18,10 @@ import {
   WORK_CATEGORIES,
   sortWorksByPriority,
   type Work,
-  type WorkStatus,
 } from "@/data/initialData";
 import { formatText } from "@/i18n";
 
-function WorkDetailModal({
-  work,
-  onClose,
-}: {
-  work: Work;
-  onClose: () => void;
-}) {
-  const { t } = useTranslation();
-
-  return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4"
-      onClick={onClose}
-    >
-      <motion.div
-        initial={{ scale: 0.92, opacity: 0, y: 30 }}
-        animate={{ scale: 1, opacity: 1, y: 0 }}
-        exit={{ scale: 0.92, opacity: 0, y: 30 }}
-        transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-        onClick={(e) => e.stopPropagation()}
-        className="bg-surface border border-white/[0.08] rounded-2xl w-full max-w-3xl max-h-[90vh] overflow-y-auto shadow-2xl"
-      >
-        <div className="relative aspect-video">
-          <img
-            src={work.cover}
-            alt={work.title}
-            className="w-full h-full object-cover rounded-t-2xl"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent rounded-t-2xl" />
-          <button
-            onClick={onClose}
-            className="absolute top-4 right-4 p-2.5 bg-black/50 backdrop-blur-sm rounded-full text-white hover:bg-black/70 transition-all"
-          >
-            <X className="w-5 h-5" />
-          </button>
-          <div className="absolute bottom-4 left-4 flex flex-wrap gap-2">
-            <span className="px-3 py-1 bg-secondary/90 text-white text-xs font-semibold rounded-lg">
-              {t.works.categories[work.category] ?? work.category}
-            </span>
-            <span className="px-3 py-1 bg-white/15 backdrop-blur-sm text-white text-xs font-medium rounded-lg">
-              {t.works.status[work.status]}
-            </span>
-          </div>
-        </div>
-        <div className="p-8">
-          {work.tier === "flagship" && (
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 mb-4 text-xs font-semibold tracking-wide uppercase rounded-lg bg-accent/[0.12] text-accent border border-accent/[0.2]">
-              <Sparkles className="w-3.5 h-3.5" />
-              {t.works.tiers.flagship}
-            </span>
-          )}
-          <h2 className="font-display text-2xl font-bold text-textPrimary mb-3 tracking-tight">
-            {work.title}
-          </h2>
-          <p className="text-textSecondary leading-relaxed mb-7">
-            {work.description}
-          </p>
-
-          <div className="mb-7">
-            <h3 className="text-sm font-semibold text-textPrimary mb-3 uppercase tracking-wider opacity-70">
-              {t.works.techStack}
-            </h3>
-            <div className="flex flex-wrap gap-2">
-              {work.techStack.map((tech) => (
-                <span
-                  key={tech}
-                  className="px-3.5 py-1.5 bg-primary/[0.08] text-primary text-sm rounded-lg font-medium border border-primary/[0.1]"
-                >
-                  {tech}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          <div className="mb-8">
-            <h3 className="text-sm font-semibold text-textPrimary mb-3 uppercase tracking-wider opacity-70 flex items-center gap-2">
-              <Users className="w-4 h-4" />
-              {t.works.members}
-            </h3>
-            <div className="flex flex-wrap gap-2">
-              {work.members.map((member) => (
-                <span
-                  key={member}
-                  className="px-3 py-1.5 bg-white/[0.04] text-textSecondary text-sm rounded-lg border border-white/[0.06]"
-                >
-                  {member}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          <div className="flex items-center justify-between gap-4 border-t border-white/[0.04] pt-5">
-            <span className="text-sm text-textMuted">{work.date}</span>
-            {work.link ? (
-              <a
-                href={work.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-primary to-secondary text-white text-sm font-semibold hover:shadow-lg hover:shadow-primary/20 transition-all"
-              >
-                {t.works.viewWork}
-                <ExternalLink className="w-4 h-4" />
-              </a>
-            ) : (
-              <span className="text-sm text-textMuted">{t.works.linkSoon}</span>
-            )}
-          </div>
-        </div>
-      </motion.div>
-    </motion.div>
-  );
-}
-
-function StatusBadge({ status }: { status: WorkStatus }) {
-  const { t } = useTranslation();
-  const styles: Record<WorkStatus, string> = {
-    live: "bg-emerald-500/15 text-emerald-400 border-emerald-500/20",
-    demo: "bg-sky-500/15 text-sky-400 border-sky-500/20",
-    wip: "bg-amber-500/15 text-amber-400 border-amber-500/20",
-  };
-
-  return (
-    <span
-      className={`text-xs font-medium px-2.5 py-1 rounded-lg border ${styles[status]}`}
-    >
-      {t.works.status[status]}
-    </span>
-  );
-}
-
-function FlagshipCard({
-  work,
-  onOpen,
-}: {
-  work: Work;
-  onOpen: () => void;
-}) {
+function FlagshipCard({ work }: { work: Work }) {
   const { t } = useTranslation();
 
   return (
@@ -177,36 +39,39 @@ function FlagshipCard({
         className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-surface group"
       >
         <div className="grid md:grid-cols-2 min-h-[280px] md:min-h-[360px]">
-          <button
-            type="button"
-            onClick={onOpen}
-            className="relative aspect-[16/10] md:aspect-auto overflow-hidden text-left"
+          <Link
+            to={`/works/${work.id}`}
+            className="relative aspect-[16/10] md:aspect-auto overflow-hidden block"
           >
-            <img
-              src={work.cover}
-              alt={work.title}
-              className="absolute inset-0 w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
-            />
+            <motion.div
+              layoutId={`work-cover-${work.id}`}
+              className="absolute inset-0"
+            >
+              <img
+                src={work.cover}
+                alt={work.title}
+                className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
+              />
+            </motion.div>
             <div className="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-surface/80 hidden md:block" />
             <div className="absolute inset-0 bg-gradient-to-t from-surface via-transparent to-transparent md:hidden" />
-          </button>
+          </Link>
           <div className="relative flex flex-col justify-center p-6 md:p-10 lg:p-12">
             <div className="flex flex-wrap items-center gap-2 mb-4">
               <span className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-semibold tracking-wide uppercase rounded-lg bg-accent/[0.12] text-accent border border-accent/[0.2]">
                 <Sparkles className="w-3.5 h-3.5" />
                 {t.works.tiers.flagship}
               </span>
-              <StatusBadge status={work.status} />
+              <WorkStatusBadge status={work.status} />
               <span className="text-xs text-textMuted px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/[0.06]">
                 {t.works.categories[work.category] ?? work.category}
               </span>
             </div>
-            <h3
-              className="font-display text-2xl md:text-3xl font-bold text-textPrimary mb-3 tracking-tight cursor-pointer hover:text-primary transition-colors"
-              onClick={onOpen}
-            >
-              {work.title}
-            </h3>
+            <Link to={`/works/${work.id}`}>
+              <h3 className="font-display text-2xl md:text-3xl font-bold text-textPrimary mb-3 tracking-tight hover:text-primary transition-colors">
+                {work.title}
+              </h3>
+            </Link>
             <p className="text-textSecondary leading-relaxed mb-6 max-w-md">
               {work.description}
             </p>
@@ -221,13 +86,13 @@ function FlagshipCard({
               ))}
             </div>
             <div className="flex flex-wrap items-center gap-3">
-              <button
-                type="button"
-                onClick={onOpen}
-                className="px-5 py-2.5 rounded-xl border border-white/[0.1] text-textPrimary text-sm font-medium hover:bg-white/[0.04] transition-all"
+              <Link
+                to={`/works/${work.id}`}
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-white/[0.1] text-textPrimary text-sm font-medium hover:bg-white/[0.04] transition-all"
               >
                 {t.common.viewDetails}
-              </button>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
               {work.link && (
                 <a
                   href={work.link}
@@ -250,12 +115,10 @@ function FlagshipCard({
 function WorkCard({
   work,
   index,
-  onOpen,
   onRemove,
 }: {
   work: Work;
   index: number;
-  onOpen: () => void;
   onRemove: () => void;
 }) {
   const { t } = useTranslation();
@@ -269,20 +132,21 @@ function WorkCard({
       transition={{ duration: 0.3, delay: index * 0.04 }}
     >
       <div className="glass-card rounded-2xl overflow-hidden group gradient-border-hover transition-all duration-500 hover:-translate-y-1 h-full flex flex-col">
-        <div
-          className="aspect-video overflow-hidden cursor-pointer relative"
-          onClick={onOpen}
-        >
-          <img
-            src={work.cover}
-            alt={work.title}
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-          <div className="absolute top-3 left-3">
-            <StatusBadge status={work.status} />
+        <Link to={`/works/${work.id}`} className="block">
+          <div className="aspect-video overflow-hidden relative">
+            <motion.div layoutId={`work-cover-${work.id}`} className="w-full h-full">
+              <img
+                src={work.cover}
+                alt={work.title}
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
+              />
+            </motion.div>
+            <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+            <div className="absolute top-3 left-3">
+              <WorkStatusBadge status={work.status} />
+            </div>
           </div>
-        </div>
+        </Link>
         <div className="p-5 flex-1 flex flex-col">
           <div className="flex items-start justify-between gap-2 mb-2">
             <span className="text-xs font-semibold text-secondary bg-secondary/[0.08] px-2.5 py-1 rounded-full tracking-wide">
@@ -296,12 +160,11 @@ function WorkCard({
               <Trash2 className="w-3.5 h-3.5" />
             </button>
           </div>
-          <h3
-            className="font-semibold text-textPrimary text-lg cursor-pointer hover:text-primary transition-colors duration-300 tracking-tight mb-2"
-            onClick={onOpen}
-          >
-            {work.title}
-          </h3>
+          <Link to={`/works/${work.id}`}>
+            <h3 className="font-semibold text-textPrimary text-lg hover:text-primary transition-colors duration-300 tracking-tight mb-2">
+              {work.title}
+            </h3>
+          </Link>
           <p className="text-textSecondary text-sm line-clamp-2 mb-4 flex-1 leading-relaxed">
             {work.description}
           </p>
@@ -324,7 +187,7 @@ function WorkCard({
             <span className="inline-flex items-center gap-1.5">
               <Users className="w-3 h-3" />
               {formatText(t.works.participatedCount, {
-                count: work.members.length,
+                count: work.memberIds.length,
               })}
             </span>
             <span>{work.date}</span>
@@ -339,7 +202,6 @@ export function WorksPage() {
   const { works, removeWork } = useStore();
   const { t } = useTranslation();
   const [activeCategory, setActiveCategory] = useState("全部");
-  const [selectedWork, setSelectedWork] = useState<Work | null>(null);
 
   const sorted = useMemo(() => sortWorksByPriority(works), [works]);
 
@@ -355,7 +217,6 @@ export function WorksPage() {
       activeCategory === "全部"
         ? sorted
         : sorted.filter((w) => w.category === activeCategory);
-    // 旗舰已在上方展示时，网格里不再重复
     if (flagship) {
       return filtered.filter((w) => w.id !== flagship.id);
     }
@@ -386,12 +247,7 @@ export function WorksPage() {
             </p>
           </AnimatedSection>
 
-          {flagship && (
-            <FlagshipCard
-              work={flagship}
-              onOpen={() => setSelectedWork(flagship)}
-            />
-          )}
+          {flagship && <FlagshipCard work={flagship} />}
 
           <AnimatedSection className="flex flex-wrap justify-center gap-2.5 mb-10">
             {WORK_CATEGORIES.map((category) => (
@@ -429,7 +285,6 @@ export function WorksPage() {
                   key={work.id}
                   work={work}
                   index={index}
-                  onOpen={() => setSelectedWork(work)}
                   onRemove={() => removeWork(work.id)}
                 />
               ))}
@@ -451,15 +306,6 @@ export function WorksPage() {
           )}
         </div>
       </section>
-
-      <AnimatePresence>
-        {selectedWork && (
-          <WorkDetailModal
-            work={selectedWork}
-            onClose={() => setSelectedWork(null)}
-          />
-        )}
-      </AnimatePresence>
     </div>
   );
 }

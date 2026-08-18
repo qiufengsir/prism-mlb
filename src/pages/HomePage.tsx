@@ -329,7 +329,7 @@ function FeaturedSection() {
                 </h3>
               </AnimatedSection>
               <AnimatedSection>
-                <Link to="/works" className="group block">
+                <Link to={`/works/${flagship.id}`} className="group block">
                   <div className="glass-card rounded-2xl overflow-hidden gradient-border-hover transition-all duration-500 hover:-translate-y-1 md:grid md:grid-cols-2">
                     <div className="aspect-video md:aspect-auto md:min-h-[260px] overflow-hidden">
                       <img
@@ -390,7 +390,7 @@ function FeaturedSection() {
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
                 {moreWorks.map((work, index) => (
                   <AnimatedSection key={work.id} delay={index * 0.1}>
-                    <Link to="/works" className="group block h-full">
+                    <Link to={`/works/${work.id}`} className="group block h-full">
                       <div className="glass-card rounded-2xl overflow-hidden gradient-border-hover transition-all duration-500 hover:-translate-y-1 h-full">
                         <div className="aspect-video overflow-hidden">
                           <img

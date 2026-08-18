@@ -45,6 +45,7 @@ export interface Translation {
     required: string;
     viewDetails: string;
     hideDetails: string;
+    back: string;
   };
   seo: {
     home: { title: string; description: string; keywords: string };
@@ -53,6 +54,10 @@ export interface Translation {
     projects: { title: string; description: string; keywords: string };
     media: { title: string; description: string; keywords: string };
     about: { title: string; description: string; keywords: string };
+    memberProfile: { title: string; description: string; keywords: string };
+    workDetail: { title: string; description: string; keywords: string };
+    memberNotFound: { title: string; description: string };
+    workNotFound: { title: string; description: string };
   };
   home: {
     badge: string;
@@ -107,6 +112,11 @@ export interface Translation {
     cancel: string;
     joinDate: string;
     website: string;
+    backToTeam: string;
+    worksBy: string;
+    noWorks: string;
+    notFound: string;
+    contactLinks: string;
   };
   works: {
     badge: string;
@@ -134,6 +144,8 @@ export interface Translation {
       core: string;
       explore: string;
     };
+    backToWorks: string;
+    notFound: string;
   };
   projects: {
     badge: string;
