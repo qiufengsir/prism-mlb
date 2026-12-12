@@ -16,7 +16,7 @@ const sizeClasses = {
   xl: "w-36 h-36 md:w-44 md:h-44 rounded-3xl",
 };
 
-export function memberAvatarUrl(member: TeamMember): string {
+function memberAvatarUrl(member: TeamMember): string {
   if (member.avatar) return member.avatar;
   return `https://ui-avatars.com/api/?name=${encodeURIComponent(member.name)}&background=6366F1&color=fff&size=256`;
 }

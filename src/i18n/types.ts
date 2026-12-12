@@ -61,6 +61,7 @@ export interface Translation {
   };
   home: {
     badge: string;
+    headline: [string, string];
     intro: string;
     ctaTeam: string;
     ctaWorks: string;

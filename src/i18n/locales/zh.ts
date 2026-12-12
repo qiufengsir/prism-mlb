@@ -12,7 +12,7 @@ export const zh: Translation = {
     projects: "作品",
     media: "媒体库",
     about: "关于我们",
-    harness: "Harness",
+    harness: "Harness Studio",
   },
   common: {
     viewAll: "查看全部",
@@ -87,8 +87,8 @@ export const zh: Translation = {
   },
   home: {
     badge: "AI Agent · 高效编码 · 产品落地",
-    intro:
-      "我们是一支从校园走向职场的私人团队，擅长运用 AI Agent、Harness 架构、Skills 与 Memory 等方法，把想法高效编码、快速落地为真实产品。",
+    headline: ["用 AI，点亮", "年轻人的梦想"],
+    intro: "我们是三棱镜，一支年轻的产品团队。我们用 AI Agent 辅助设计、编程和测试，把灵感变成真实的产品。",
     ctaTeam: "认识我们",
     ctaWorks: "浏览作品",
     capabilitiesTitle: "我们擅长",

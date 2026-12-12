@@ -1,0 +1,122 @@
+.prism-home {
+  max-width: 1440px;
+  margin: auto;
+  padding-inline: 6vw;
+}
+.prism-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: clamp(540px, 45vw, 690px);
+  isolation: isolate;
+}
+.prism-art {
+  position: absolute;
+  z-index: -1;
+  width: 78%;
+  right: -11%;
+  max-width: none;
+  mask-image: linear-gradient(90deg, transparent, black 29%, black 92%, transparent),
+    linear-gradient(transparent, black 5%, black 79%, transparent);
+  mask-composite: intersect;
+}
+.prism-copy { width: 51%; padding: 60px 0; }
+.prism-label {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: #c1b5ff;
+  text-transform: uppercase;
+  letter-spacing: .26em;
+  font: 500 14px Arial, sans-serif;
+}
+.prism-label::before {
+  content: "";
+  width: 44px;
+  height: 1px;
+  background: linear-gradient(90deg, #7351ff, #eeeaff);
+  box-shadow: 0 0 10px #a373ff;
+}
+.prism-copy h1 {
+  margin: 26px 0;
+  font: 700 clamp(48px, 5.35vw, 80px)/1.22 Arial, "Microsoft YaHei", sans-serif;
+  letter-spacing: -.045em;
+}
+.prism-copy h1 span {
+  background: linear-gradient(105deg, #f5f3ff 1%, #c5aeff 40%, #9f94ff 68%, #8dcfff);
+  background-clip: text;
+  color: transparent;
+}
+.prism-copy p { text-wrap: pretty; max-width: min(90%, 470px); color: #b6b6cc; line-height: 1.95; }
+.prism-actions { display: flex; gap: 16px; margin-top: 36px; }
+.prism-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 0 26px;
+  height: 50px;
+  border: 1px solid #ffffff38;
+  border-radius: 50px;
+  background: #10101b99;
+  font-size: 15px;
+  font-weight: 500;
+  transition: transform .25s, border-color .25s;
+}
+.prism-actions a:first-child {
+  background: linear-gradient(115deg, #8061f4, #6547da);
+  box-shadow: 0 6px 32px #6646fc38, inset 0 1px 1px #ffffff42;
+}
+.prism-actions a:hover { transform: translateY(-3px); border-color: #c1b0ff; }
+.prism-stats {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 30px 0;
+  border-block: 1px solid #c0b5ff26;
+  background: linear-gradient(90deg, transparent, #8579ff09, transparent);
+}
+.prism-stats a { display: flex; align-items: center; justify-content: center; gap: 22px; }
+.prism-stats a + a { border-left: 1px solid #c0b5ff26; }
+.prism-stats svg { color: #b8a5ff; width: 32px; height: 32px; filter: drop-shadow(0 0 12px #8359ffa6); }
+.prism-stats strong { display: block; font: 500 36px/1.2 Arial,sans-serif; letter-spacing: -.035em; }
+.prism-stats span { font-size: 14px; color: #aaaac1; }
+.prism-stats a:hover strong, .prism-work:hover { color: #cdbdff; }
+.prism-section { margin-top: clamp(60px, 7vw, 104px); }
+.prism-section h2 { font-size: clamp(28px, 3vw, 42px); font-weight: 600; letter-spacing: -.035em; }
+.prism-section h3 { font-size: 20px; font-weight: 500; }
+.prism-section p { margin-top: 8px; color: #aaaac1; font-size: 14px; line-height: 1.8; }
+.prism-work {
+  display: grid;
+  align-items: center;
+  grid-template-columns: auto 1fr auto auto;
+  gap: 4vw;
+  padding: 30px 0;
+  border-top: 1px solid #c0b5ff26;
+  transition: .25s;
+}
+.prism-work:hover { background: #968aff0a; padding-inline: 16px; }
+.prism-section article {
+  border-radius: 18px;
+  border: 1px solid #b8adff20;
+  background: radial-gradient(ellipse at top left, #43327544, transparent 75%), #0b0b14;
+  padding: 28px;
+}
+@media (max-width: 900px) {
+  .prism-actions a { padding: 0 16px; gap: 10px; font-size: 14px; }
+  .prism-stats a { gap: 14px; }
+}
+@media (max-width: 767px) {
+  .prism-hero { flex-direction: column; }
+  .prism-copy { width: 100%; padding: 44px 0 0; }
+  .prism-copy h1 { font-size: min(11.4vw, 64px); margin: 20px 0; }
+  .prism-copy p { max-width: 100%; font-size: 14px; }
+  .prism-actions { margin: 24px 0; gap: 10px; }
+  .prism-actions a { height: 44px; padding-inline: 4vw; font-size: min(3.5vw, 15px); }
+  .prism-art { position: relative; order: 1; right: auto; width: 124%; margin: -4% 0 0; }
+  .prism-stats { grid-template-columns: repeat(2, 1fr); row-gap: 28px; }
+  .prism-stats a:nth-child(3) { border: none; }
+  .prism-stats div { min-width: 70px; }
+  .prism-stats strong { font-size: 28px; }
+  .prism-work { grid-template-columns: auto 1fr auto; }
+}

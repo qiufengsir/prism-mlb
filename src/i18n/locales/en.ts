@@ -12,7 +12,7 @@ export const en: Translation = {
     projects: "Works",
     media: "Media",
     about: "About",
-    harness: "Harness",
+    harness: "Harness Studio",
   },
   common: {
     viewAll: "View all",
@@ -87,8 +87,8 @@ export const en: Translation = {
   },
   home: {
     badge: "AI Agent · Efficient Coding · Product Delivery",
-    intro:
-      "We are a private team from campus to career, skilled in AI Agents, Harness architecture, Skills, and Memory — turning ideas into shipped products through efficient coding.",
+    headline: ["Young dreams,", "powered by AI."],
+    intro: "We’re Prism, a young team building AI agents and digital products. We turn early ideas into software people can use.",
     ctaTeam: "Meet the Team",
     ctaWorks: "Browse Works",
     capabilitiesTitle: "What We",

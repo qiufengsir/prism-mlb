@@ -136,6 +136,9 @@ const routes = [
 export default defineConfig({
   build: {
     sourcemap: 'hidden',
+    rollupOptions: {
+      output: { manualChunks: { motion: ['framer-motion'] } },
+    },
   },
   plugins: [
     react({
@@ -147,9 +150,9 @@ export default defineConfig({
     }),
     tsconfigPaths(),
     prerenderStatic({
-      routes: routes as any,
-      render: (route: any) => routeContent[route.path] ?? '<div></div>',
+      routes,
+      render: (route: { path: string }) => routeContent[route.path] ?? '<div></div>',
       template: path.resolve(__dirname, 'template.html'),
-    } as any),
+    }),
   ],
 })
