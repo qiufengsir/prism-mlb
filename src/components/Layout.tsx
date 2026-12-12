@@ -1,6 +1,7 @@
 import { useLayoutEffect, ReactNode } from "react";
 import { useNavigationType, useLocation } from "react-router-dom";
 import { LayoutGroup, motion } from "framer-motion";
+import { PrismField } from "./PrismField";
 import { Navbar } from "./Navbar";
 import { Footer } from "./Footer";
 import { LocaleSync } from "@/hooks/useTranslation";
@@ -27,6 +28,7 @@ export function Layout({ children }: LayoutProps) {
     <LayoutGroup>
       <div className="min-h-screen bg-background text-textPrimary">
         <LocaleSync />
+        <PrismField />
         <Navbar />
         <motion.main
           key={location.pathname}
