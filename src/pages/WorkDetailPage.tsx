@@ -3,6 +3,7 @@ import { ArrowLeft } from "lucide-react";
 import { AnimatedSection } from "@/components/AnimatedSection";
 import { WorkDetailContent } from "@/components/WorkDetailContent";
 import { SEO } from "@/components/SEO";
+import { useLocalizedWorks } from "@/hooks/useLocalizedWorks";
 import { useStore } from "@/store/useStore";
 import { getWorkBySlug } from "@/data/initialData";
 import { formatText } from "@/i18n";
@@ -10,7 +11,8 @@ import { useTranslation } from "@/hooks/useTranslation";
 
 export function WorkDetailPage() {
   const { slug } = useParams<{ slug: string }>();
-  const { works, teamMembers } = useStore();
+  const { teamMembers } = useStore();
+  const works = useLocalizedWorks();
   const { t } = useTranslation();
 
   const work = slug ? getWorkBySlug(works, slug) : undefined;

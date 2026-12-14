@@ -1,3 +1,4 @@
+import { zh } from "../i18n/locales/zh";
 import { BRAND } from "./brand";
 
 export interface TeamMember {
@@ -37,6 +38,7 @@ export interface Work {
   techStack: string[];
   /** 参与成员的 TeamMember.id */
   memberIds: string[];
+  personal?: boolean;
   link: string;
   status: WorkStatus;
   date: string;
@@ -178,6 +180,21 @@ export const initialTeamMembers: TeamMember[] = [
   },
 ];
 
+export const creatorLab: Work = {
+  id: "creator-lab",
+  ...zh.works.creatorLab,
+  category: "Web",
+  tier: "core",
+  order: 0,
+  cover: "/creator-lab.svg",
+  techStack: ["Vue 3", "TypeScript", "SVG", "Cloudflare Workers"],
+  memberIds: [],
+  personal: true,
+  link: BRAND.creatorLabUrl,
+  status: "demo",
+  date: "2026-12-14",
+};
+
 export const initialWorks: Work[] = [
   {
     id: "harness-studio",
@@ -194,6 +211,7 @@ export const initialWorks: Work[] = [
     status: "live",
     date: "2026-06-01",
   },
+  creatorLab,
   {
     id: "court-see",
     title: "球场见 · 篮球萌新战术学习平台",
@@ -214,7 +232,7 @@ export const initialWorks: Work[] = [
     title: "Prism Fitness",
     category: "App",
     tier: "core",
-    order: 0,
+    order: 1,
     cover: "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=800&h=600&fit=crop",
     description:
       "Jason 基于 Harness Studio 工作流协助开发的健身向手机应用。围绕训练计划与习惯养成，探索 AI 辅助下的移动端产品迭代。",
@@ -229,7 +247,7 @@ export const initialWorks: Work[] = [
     title: "AI 动漫陪伴",
     category: "Web",
     tier: "core",
-    order: 1,
+    order: 2,
     cover: "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&h=600&fit=crop",
     description:
       "AI 动漫陪伴主题网站，围绕虚拟角色互动与陪伴体验展开。Web 端交互与角色叙事并重。",

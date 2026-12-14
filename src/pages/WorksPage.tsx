@@ -12,6 +12,7 @@ import {
 import { AnimatedSection } from "@/components/AnimatedSection";
 import { WorkStatusBadge } from "@/components/WorkDetailContent";
 import { SEO } from "@/components/SEO";
+import { useLocalizedWorks } from "@/hooks/useLocalizedWorks";
 import { useStore } from "@/store/useStore";
 import { useTranslation } from "@/hooks/useTranslation";
 import {
@@ -186,11 +187,23 @@ function WorkCard({
           <div className="flex items-center justify-between pt-4 border-t border-white/[0.04] text-xs text-textMuted">
             <span className="inline-flex items-center gap-1.5">
               <Users className="w-3 h-3" />
-              {formatText(t.works.participatedCount, {
+              {work.personal ? t.works.personal : formatText(t.works.participatedCount, {
                 count: work.memberIds.length,
               })}
             </span>
-            <span>{work.date}</span>
+            {work.link ? (
+              <a
+                href={work.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 font-semibold text-primary hover:underline"
+              >
+                {t.works.viewWork}
+                <ExternalLink className="w-3.5 h-3.5" />
+              </a>
+            ) : (
+              <span>{work.date}</span>
+            )}
           </div>
         </div>
       </div>
@@ -199,7 +212,8 @@ function WorkCard({
 }
 
 export function WorksPage() {
-  const { works, removeWork } = useStore();
+  const { removeWork } = useStore();
+  const works = useLocalizedWorks();
   const { t } = useTranslation();
   const [activeCategory, setActiveCategory] = useState("全部");
 

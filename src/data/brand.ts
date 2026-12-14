@@ -7,6 +7,7 @@ export const BRAND = {
   siteUrl: "https://prism-mlb.top",
   /** 独立分区：Harness Studio — docs/harness-subdomain-setup.md */
   harnessStudioUrl: "https://harness.prism-mlb.top",
+  creatorLabUrl: import.meta.env?.VITE_CREATOR_LAB_URL?.trim() ?? "https://lab.prism-mlb.top",
 } as const;
 
 export const BRAND_SEO = {

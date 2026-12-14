@@ -7,6 +7,7 @@ import {
   MediaItem,
   initialTeamMembers,
   initialWorks,
+  creatorLab,
   initialProjects,
   initialMedia,
   slugifyMemberName,
@@ -90,8 +91,16 @@ export const useStore = create<AppState>()(
         })),
     }),
     {
-      // bump key so showcase content (works tiers / real projects) replaces stale LocalStorage
       name: "dream-of-youth-storage-v6",
+      version: 1,
+      migrate: (persisted, version) => {
+        const state = persisted as AppState;
+        if (version === 0 && Array.isArray(state.works) &&
+            !state.works.some((work) => work.id === creatorLab.id)) {
+          return { ...state, works: [creatorLab, ...state.works] };
+        }
+        return state;
+      },
     }
   )
 );

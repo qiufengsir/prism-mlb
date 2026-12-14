@@ -178,6 +178,11 @@ export const en: Translation = {
     linkSoon: "Link coming soon",
     flagshipLabel: "Tier 1 · Flagship",
     moreLabel: "More Works",
+    personal: "Personal project",
+    creatorLab: {
+      title: "Creator Lab",
+      description: "Which of three layouts catches your eye first? Make a blind pick, then adjust the whitespace to see how it changes your reading order. Save your reflections on this device or export them as Markdown.",
+    },
     participatedCount: "{{count}} members",
     categories: {
       全部: "All",

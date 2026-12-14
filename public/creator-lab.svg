@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 675" width="1200" height="675">
+  <title>Creator Lab</title>
+  <defs>
+    <ellipse id="loop" cx="72" rx="338" ry="126"/>
+    <g id="fan">
+      <use xlink:href="#loop"/>
+      <use xlink:href="#loop" transform="rotate(3)"/>
+      <use xlink:href="#loop" transform="rotate(6)"/>
+      <use xlink:href="#loop" transform="rotate(9)"/>
+      <use xlink:href="#loop" transform="rotate(12)"/>
+    </g>
+    <g id="wave">
+      <use xlink:href="#fan"/>
+      <use xlink:href="#fan" transform="rotate(15)"/>
+      <use xlink:href="#fan" transform="rotate(30)"/>
+      <use xlink:href="#fan" transform="rotate(45)"/>
+    </g>
+  </defs>
+  <rect width="1200" height="675" fill="#f7f3e7"/>
+  <path d="M65 142H1135M65 569H1135" stroke="#1c1b17" stroke-width="2"/>
+  <circle cx="1025" cy="328" r="199" fill="#ee4121"/>
+  <g transform="translate(1022 335) rotate(-32)" fill="none" stroke="#151511" stroke-width="2.2">
+    <use xlink:href="#wave"/>
+    <use xlink:href="#wave" transform="rotate(60)"/>
+    <use xlink:href="#wave" transform="rotate(120)"/>
+    <use xlink:href="#wave" transform="rotate(180)"/>
+  </g>
+  <g fill="#171713">
+    <text x="58" y="326" font-family="Georgia, 'Times New Roman', serif" font-size="164" letter-spacing="-10">Creator</text>
+    <text x="58" y="479" font-family="Georgia, 'Times New Roman', serif" font-size="164" font-style="italic" letter-spacing="-9">Lab</text>
+    <text x="68" y="622" font-family="monospace" font-size="22" letter-spacing="5">01 / VISUAL PERCEPTION</text>
+  </g>
+  <circle cx="348" cy="455" r="22" fill="#ee4121"/>
+</svg>

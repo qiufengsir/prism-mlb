@@ -133,6 +133,8 @@ export interface Translation {
     linkSoon: string;
     flagshipLabel: string;
     moreLabel: string;
+    personal: string;
+    creatorLab: { title: string; description: string };
     participatedCount: string;
     categories: Record<string, string>;
     status: {

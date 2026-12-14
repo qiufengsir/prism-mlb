@@ -4,6 +4,7 @@ import {
   Bot, Workflow, Brain, Rocket,
 } from "lucide-react";
 import { SEO } from "@/components/SEO";
+import { useLocalizedWorks } from "@/hooks/useLocalizedWorks";
 import { useStore } from "@/store/useStore";
 import { useTranslation } from "@/hooks/useTranslation";
 import { sortWorksByPriority } from "@/data/initialData";
@@ -13,7 +14,8 @@ const capabilityIcons = [Bot, Workflow, Brain, Rocket];
 
 export function HomePage() {
   const { t, locale } = useTranslation();
-  const { works, media, teamMembers } = useStore();
+  const { media, teamMembers } = useStore();
+  const works = useLocalizedWorks();
   const featured = sortWorksByPriority(works).slice(0, 4);
   const stats = [
     { icon: Users, count: teamMembers.length, label: t.home.statsTeam, path: "/team" },

@@ -178,6 +178,11 @@ export const zh: Translation = {
     linkSoon: "链接筹备中",
     flagshipLabel: "第一序列 · 专业旗舰",
     moreLabel: "更多作品",
+    personal: "个人作品",
+    creatorLab: {
+      title: "Creator Lab · 认知实验室",
+      description: "同一份内容，三种排版，哪一种最先抓住你的视线？先盲选，再动手调整留白，观察阅读顺序如何变化。把你的判断和复盘保存在本机，或导出为 Markdown。",
+    },
     participatedCount: "{{count}} 人参与",
     categories: {
       全部: "全部",

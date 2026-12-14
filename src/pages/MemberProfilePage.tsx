@@ -11,6 +11,7 @@ import { AnimatedSection } from "@/components/AnimatedSection";
 import { MemberAvatar } from "@/components/MemberAvatar";
 import { SEO } from "@/components/SEO";
 import { WorkMiniCard } from "@/components/WorkMiniCard";
+import { useLocalizedWorks } from "@/hooks/useLocalizedWorks";
 import { useStore } from "@/store/useStore";
 import { getMemberBySlug, getWorksForMember } from "@/data/initialData";
 import { getMemberLocale, formatText } from "@/i18n";
@@ -18,7 +19,8 @@ import { useTranslation } from "@/hooks/useTranslation";
 
 export function MemberProfilePage() {
   const { slug } = useParams<{ slug: string }>();
-  const { teamMembers, works } = useStore();
+  const { teamMembers } = useStore();
+  const works = useLocalizedWorks();
   const { locale, t } = useTranslation();
 
   const member = slug ? getMemberBySlug(teamMembers, slug) : undefined;

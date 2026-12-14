@@ -92,3 +92,11 @@ npx wrangler deploy
 修改代码后 `git push`，Cloudflare 自动重新构建（约 1~3 分钟）。
 
 正式内容请写入 `src/data/initialData.ts` 后再部署（LocalStorage 数据不会随部署同步）。
+
+## 七、发布个人作品 Creator Lab
+
+主站的「个人作品」通过外链打开 [Creator Lab](https://lab.prism-mlb.top)。独立的私有仓库 `CreatorLab` 管理应用代码和部署配置，由单独的 Cloudflare Worker 托管静态资源。
+
+1. 在 `CreatorLab` 仓库根目录运行 `npm run deploy`。
+2. 访问 `https://lab.prism-mlb.top`，确认页面和静态资源加载正常。
+3. 如需新增或修改作品入口，在 `prism-mlb` 仓库更新主站内容，运行 `npm run deploy:pages`，再从「个人作品」点击 Creator Lab 验证跳转。

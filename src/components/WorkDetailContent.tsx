@@ -129,7 +129,7 @@ export function WorkDetailContent({
           <div className="glass-card rounded-2xl p-6">
             <h2 className="text-sm font-semibold text-textPrimary mb-4 uppercase tracking-wider opacity-70 flex items-center gap-2">
               <Users className="w-4 h-4" />
-              {t.works.members}
+              {work.personal ? t.works.personal : t.works.members}
             </h2>
             <div className="flex flex-col gap-3">
               {participants.length > 0 ? (
@@ -149,14 +149,16 @@ export function WorkDetailContent({
                   </Link>
                 ))
               ) : (
-                <p className="text-sm text-textMuted">{t.common.noData}</p>
+                <p className="text-sm text-textMuted">{work.personal ? work.date : t.common.noData}</p>
               )}
             </div>
           </div>
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/[0.06] pt-6">
-          <span className="text-sm text-textMuted">{work.date}</span>
+          {(!work.personal || participants.length > 0) && (
+            <span className="text-sm text-textMuted">{work.date}</span>
+          )}
           {work.link ? (
             <a
               href={work.link}
